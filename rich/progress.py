@@ -1454,7 +1454,7 @@ class Progress(JupyterMixin):
             _progress = task._progress
 
             popleft = _progress.popleft
-            while _progress and _progress[0].timestamp < old_sample_time:
+            while len(_progress) > 1 and _progress[0].timestamp < old_sample_time:
                 popleft()
             if update_completed > 0:
                 _progress.append(ProgressSample(current_time, update_completed))
@@ -1524,7 +1524,7 @@ class Progress(JupyterMixin):
             _progress = task._progress
 
             popleft = _progress.popleft
-            while _progress and _progress[0].timestamp < old_sample_time:
+            while len(_progress) > 1 and _progress[0].timestamp < old_sample_time:
                 popleft()
             while len(_progress) > 1000:
                 popleft()
