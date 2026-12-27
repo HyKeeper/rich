@@ -329,7 +329,7 @@ class Syntax(JupyterMixin):
             encoding (str): Encoding of file.
             lexer (str | Lexer, optional): Lexer to use. If None, lexer will be auto-detected from path/file content.
             theme (str, optional): Color theme, aka Pygments style (see https://pygments.org/docs/styles/#getting-a-list-of-available-styles). Defaults to "emacs".
-            dedent (bool, optional): Enable stripping of initial whitespace. Defaults to True.
+            dedent (bool, optional): Enable stripping of initial whitespace. Defaults to False.
             line_numbers (bool, optional): Enable rendering of line numbers. Defaults to False.
             start_line (int, optional): Starting number for line numbers. Defaults to 1.
             line_range (tuple[int, int], optional): If given should be a tuple of the start and end line to render.
