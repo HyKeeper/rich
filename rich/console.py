@@ -1260,7 +1260,7 @@ class Console:
         """Context manager to enable and disable 'alternative screen' mode.
 
         Args:
-            hide_cursor (bool, optional): Also hide the cursor. Defaults to False.
+            hide_cursor (bool, optional): Also hide the cursor. Defaults to True.
             style (Style, optional): Optional style for screen. Defaults to None.
 
         Returns:
