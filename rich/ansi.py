@@ -169,8 +169,11 @@ class AnsiDecoder:
                 iter_codes = iter(codes)
                 for code in iter_codes:
                     if code == 0:
-                        # reset
-                        self.style = _Style.null()
+                        # reset styling, preserving any active OSC 8 hyperlink
+                        link = self.style.link
+                        self.style = (
+                            _Style.null().update_link(link) if link else _Style.null()
+                        )
                     elif code in SGR_STYLE_MAP:
                         # styles
                         self.style += _Style.parse(SGR_STYLE_MAP[code])
