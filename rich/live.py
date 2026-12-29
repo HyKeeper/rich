@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import sys
+from os import getpid
 from threading import Event, RLock, Thread
 from types import TracebackType
 from typing import IO, TYPE_CHECKING, Any, Callable, TextIO, cast
@@ -83,6 +84,7 @@ class Live(JupyterMixin, RenderHook):
         self.ipy_widget: Any | None = None
         self.auto_refresh = auto_refresh
         self._started: bool = False
+        self._process_id = getpid()
         self.transient = True if screen else transient
 
         self._refresh_thread: _RefreshThread | None = None
@@ -118,6 +120,7 @@ class Live(JupyterMixin, RenderHook):
             if self._started:
                 return
             self._started = True
+            self._process_id = getpid()
 
             if not self.console.set_live(self):
                 self._nested = True
@@ -279,6 +282,8 @@ class Live(JupyterMixin, RenderHook):
         self, renderables: list[ConsoleRenderable]
     ) -> list[ConsoleRenderable]:
         """Process renderables to restore cursor and display progress."""
+        if self._process_id != getpid():
+            return renderables
         self._live_render.vertical_overflow = self.vertical_overflow
         if self.console.is_interactive:
             # lock needs acquiring as user can modify live_render renderable at any time unlike in Progress.

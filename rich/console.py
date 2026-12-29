@@ -7,7 +7,7 @@ from datetime import datetime
 from functools import wraps
 from itertools import islice
 from math import ceil
-from os import PathLike
+from os import PathLike, getpid
 from time import monotonic
 from types import FrameType, ModuleType, TracebackType
 from typing import (
@@ -742,6 +742,7 @@ class Console:
         self._record_buffer: list[Segment] = []
         self._render_hooks: list[RenderHook] = []
         self._live_stack: list[Live] = []
+        self._process_id = getpid()
         self._is_alt_screen = False
 
     def __repr__(self) -> str:
@@ -826,6 +827,10 @@ class Console:
             errors.LiveError: If this Console has a Live context currently active.
         """
         with self._lock:
+            process_id = getpid()
+            if process_id != self._process_id:
+                self._live_stack.clear()
+                self._process_id = process_id
             self._live_stack.append(live)
             return len(self._live_stack) == 1
 
